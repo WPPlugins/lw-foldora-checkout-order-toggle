@@ -1,0 +1,85 @@
+body .woocommerce-checkout-review-order-table [data-lwcot-control-row],
+.woocommerce-checkout-review-order-table .lwcot-control-row {
+	display: none !important;
+}
+
+.lwcot-control-bar {
+	display: none;
+}
+
+.lwcot-control {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 16px;
+	width: 100%;
+}
+
+.lwcot-cart-link,
+.lwcot-toggle-button {
+	min-height: 44px;
+	font-size: 16px;
+	line-height: 1.25;
+}
+
+.lwcot-cart-link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 8px 12px;
+	border: 1px solid #d3dce8;
+	border-radius: 8px;
+	background: #fff;
+	color: #1f2937;
+	font-weight: 600;
+	text-align: center;
+	text-decoration: none;
+}
+
+.lwcot-toggle-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 8px 12px;
+	border: 1px solid #d3dce8;
+	border-radius: 8px;
+	background: #fff;
+	color: #1f2937;
+	cursor: pointer;
+	font-weight: 600;
+	text-align: center;
+}
+
+body.lwcot-device-enabled .lwcot-control-row {
+	display: none !important;
+}
+
+body.lwcot-device-enabled .lwcot-control-bar {
+	display: block;
+	margin: 0 0 18px;
+}
+
+body.lwcot-device-enabled .lwcot-cart-link::before {
+	content: "←";
+	margin-right: 6px;
+}
+
+body.lwcot-device-enabled .lwcot-toggle-button::after {
+	content: "↓";
+	margin-left: 6px;
+}
+
+body.lwcot-device-enabled .lwcot-toggle-button[aria-expanded="true"]::after {
+	content: "↑";
+}
+
+body.lwcot-device-enabled .woocommerce-checkout-review-order-table thead.lwcot-item-collapsed,
+body.lwcot-device-enabled .woocommerce-checkout-review-order-table tbody .cart_item.lwcot-item-collapsed,
+body.lwcot-device-enabled .woocommerce-checkout-review-order-table tfoot tr.cart-subtotal.lwcot-item-collapsed {
+	display: none !important;
+}
+
+body.lwcot-device-enabled .woocommerce-checkout-review-order-table tbody .cart_item > td {
+	box-sizing: border-box;
+	padding-left: max(2px, var(--lwcot-detail-side-gap, 2px));
+	padding-right: max(2px, var(--lwcot-detail-side-gap, 2px));
+}
