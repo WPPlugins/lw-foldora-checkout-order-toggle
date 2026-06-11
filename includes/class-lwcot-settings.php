@@ -74,6 +74,12 @@ final class LoveWoo_Checkout_Order_Toggle_Settings {
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html__( 'LW Foldora Checkout Order Toggle', 'lw-foldora-checkout-order-toggle' ); ?></h1>
+			<p class="description">
+				<?php echo esc_html__( 'A handy tool that collapses checkout order details with one click while keeping shipping methods, discounts, totals, payment methods, and the place order button visible, helping customers reach the checkout area faster with a shorter layout.', 'lw-foldora-checkout-order-toggle' ); ?>
+			</p>
+			<p class="description">
+				<?php echo esc_html__( 'You can choose whether the toggle appears on mobile, tablet, or desktop layouts. The plugin does not modify payment processing, shipping calculations, coupons, order creation, or WooCommerce templates.', 'lw-foldora-checkout-order-toggle' ); ?>
+			</p>
 			<form method="post" action="options.php">
 				<?php
 				settings_fields( 'lwcot_settings' );

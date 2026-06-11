@@ -26,7 +26,16 @@ final class LoveWoo_Checkout_Order_Toggle_Plugin {
 		$this->settings = new LoveWoo_Checkout_Order_Toggle_Settings();
 
 		add_action( 'before_woocommerce_init', array( $this, 'declare_hpos_compatibility' ) );
+		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'plugins_loaded', array( $this, 'init_when_woocommerce_active' ) );
+	}
+
+	public function load_textdomain() {
+		load_plugin_textdomain(
+			'lw-foldora-checkout-order-toggle',
+			false,
+			dirname( plugin_basename( LWCOT_FILE ) ) . '/languages'
+		);
 	}
 
 	public function declare_hpos_compatibility() {

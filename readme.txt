@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, order review, checkout optimization, mobile checkou
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,11 @@ Desktop is off, tablet is off, and mobile is on. This keeps larger checkout layo
 3. Mobile Classic Checkout payment area remains reachable after the order detail section.
 
 == Changelog ==
+
+= 1.0.1 =
+* Adds bundled Traditional Chinese admin translations for the settings page title, menu label, and introductory settings-page copy.
+* Keeps the plugin header, public English identity, settings field labels, frontend toggle defaults, and checkout behavior unchanged.
+* Does not modify WooCommerce checkout submission, payment processing, shipping calculations, coupon handling, order creation, order status, order meta, or templates.
 
 = 1.0.0 =
 * Initial WordPress.org release.
