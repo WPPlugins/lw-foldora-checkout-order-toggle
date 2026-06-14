@@ -104,10 +104,6 @@ final class LoveWoo_Checkout_Order_Toggle_Settings {
 					<span class="lwcot-badge lwcot-badge-purple"><?php echo esc_html__( 'HPOS compatible', 'lw-foldora-checkout-order-toggle' ); ?></span>
 				</div>
 
-				<p class="lwcot-intro">
-					<?php echo esc_html__( 'A handy tool that collapses checkout order details with one click while keeping shipping methods, discounts, totals, payment methods, and the place order button visible, helping customers reach the checkout area faster with a shorter layout.', 'lw-foldora-checkout-order-toggle' ); ?>
-				</p>
-
 				<form method="post" action="options.php" class="lwcot-settings-form">
 					<?php settings_fields( 'lwcot_settings' ); ?>
 					<div class="lwcot-settings-main">

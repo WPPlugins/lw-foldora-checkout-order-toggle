@@ -25,9 +25,26 @@ final class LoveWoo_Checkout_Order_Toggle_Plugin {
 	private function __construct() {
 		$this->settings = new LoveWoo_Checkout_Order_Toggle_Settings();
 
+		add_filter( 'plugin_action_links_' . plugin_basename( LWCOT_FILE ), array( $this, 'add_plugin_action_links' ) );
 		add_action( 'before_woocommerce_init', array( $this, 'declare_hpos_compatibility' ) );
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'plugins_loaded', array( $this, 'init_when_woocommerce_active' ) );
+	}
+
+	public function add_plugin_action_links( $links ) {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			return $links;
+		}
+
+		$settings_link = sprintf(
+			'<a href="%1$s">%2$s</a>',
+			esc_url( admin_url( 'admin.php?page=lw-foldora-checkout-order-toggle' ) ),
+			esc_html__( 'Settings', 'lw-foldora-checkout-order-toggle' )
+		);
+
+		array_unshift( $links, $settings_link );
+
+		return $links;
 	}
 
 	public function load_textdomain() {

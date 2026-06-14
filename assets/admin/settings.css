@@ -104,7 +104,8 @@
 .lwcot-admin-shell > .lwcot-settings-form,
 .lwcot-admin-shell .lwcot-settings-main,
 .lwcot-admin-shell .lwcot-accordion {
-	max-width: 1260px;
+	max-width: 1260px !important;
+	width: min(100%, 1260px) !important;
 }
 
 .lwcot-accordion summary {

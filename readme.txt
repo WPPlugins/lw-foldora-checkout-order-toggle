@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, order review, checkout optimization, mobile checkou
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,15 @@ Desktop is off, tablet is off, and mobile is on. This keeps larger checkout layo
 3. Mobile Classic Checkout payment area remains reachable after the order detail section.
 
 == Changelog ==
+
+= 1.0.5 =
+* Adds a Settings shortcut link to the plugin row in the WordPress Plugins screen.
+* Does not modify WooCommerce checkout submission, payment processing, shipping calculations, coupon handling, order creation, order status, order meta, or templates.
+
+= 1.0.4 =
+* Removes the extra introductory paragraph from the admin settings page.
+* Reinforces the narrower settings-column width in the admin settings page.
+* Does not modify WooCommerce checkout submission, payment processing, shipping calculations, coupon handling, order creation, order status, order meta, or templates.
 
 = 1.0.3 =
 * Refreshes the admin settings stylesheet version so WordPress admin pages load the narrower settings-column layout consistently.
