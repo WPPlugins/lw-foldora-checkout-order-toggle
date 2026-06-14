@@ -11,19 +11,38 @@ final class LoveWoo_Checkout_Order_Toggle_Settings {
 	const OPTION_NAME       = 'lovewoo_checkout_order_toggle_options';
 	const LEGACY_OPTION     = 'lwcdt_options';
 	const LEGACY_OPTION_ALT = 'lovewoo_checkout_detail_toggle_options';
+	const ADMIN_STYLE       = 'lw-foldora-checkout-order-toggle-admin';
+
+	private $page_hook = '';
 
 	public function init() {
 		add_action( 'admin_menu', array( $this, 'add_settings_page' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
 	}
 
 	public function add_settings_page() {
-		add_options_page(
+		$this->page_hook = add_menu_page(
 			__( 'LW Foldora Checkout Order Toggle', 'lw-foldora-checkout-order-toggle' ),
 			__( 'LW Foldora Checkout Order Toggle', 'lw-foldora-checkout-order-toggle' ),
 			'manage_woocommerce',
 			'lw-foldora-checkout-order-toggle',
-			array( $this, 'render_settings_page' )
+			array( $this, 'render_settings_page' ),
+			$this->get_menu_icon(),
+			56
+		);
+	}
+
+	public function enqueue_admin_assets( $hook_suffix ) {
+		if ( $this->page_hook !== $hook_suffix && 'settings_page_lw-foldora-checkout-order-toggle' !== $hook_suffix ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			self::ADMIN_STYLE,
+			LWCOT_URL . 'assets/admin/settings.css',
+			array(),
+			LWCOT_VERSION
 		);
 	}
 
@@ -71,24 +90,148 @@ final class LoveWoo_Checkout_Order_Toggle_Settings {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
 		}
+
+		$options = $this->get_options();
 		?>
-		<div class="wrap">
-			<h1><?php echo esc_html__( 'LW Foldora Checkout Order Toggle', 'lw-foldora-checkout-order-toggle' ); ?></h1>
-			<p class="description">
-				<?php echo esc_html__( 'A handy tool that collapses checkout order details with one click while keeping shipping methods, discounts, totals, payment methods, and the place order button visible, helping customers reach the checkout area faster with a shorter layout.', 'lw-foldora-checkout-order-toggle' ); ?>
-			</p>
-			<p class="description">
-				<?php echo esc_html__( 'You can choose whether the toggle appears on mobile, tablet, or desktop layouts. The plugin does not modify payment processing, shipping calculations, coupons, order creation, or WooCommerce templates.', 'lw-foldora-checkout-order-toggle' ); ?>
-			</p>
-			<form method="post" action="options.php">
-				<?php
-				settings_fields( 'lwcot_settings' );
-				do_settings_sections( 'lw-foldora-checkout-order-toggle' );
-				submit_button();
-				?>
-			</form>
+		<div class="wrap lwcot-admin-page">
+			<div class="lwcot-admin-shell">
+				<div class="lwcot-banner-wrap">
+					<img class="lwcot-settings-banner" src="<?php echo esc_url( LWCOT_URL . 'assets/admin/settings-banner-2200x226.png' ); ?>" alt="" width="2200" height="226">
+				</div>
+
+				<div class="lwcot-admin-badges" aria-label="<?php echo esc_attr__( 'Plugin status', 'lw-foldora-checkout-order-toggle' ); ?>">
+					<span class="lwcot-badge lwcot-badge-green"><?php echo esc_html__( 'Active', 'lw-foldora-checkout-order-toggle' ); ?></span>
+					<span class="lwcot-badge lwcot-badge-purple"><?php echo esc_html__( 'HPOS compatible', 'lw-foldora-checkout-order-toggle' ); ?></span>
+				</div>
+
+				<p class="lwcot-intro">
+					<?php echo esc_html__( 'A handy tool that collapses checkout order details with one click while keeping shipping methods, discounts, totals, payment methods, and the place order button visible, helping customers reach the checkout area faster with a shorter layout.', 'lw-foldora-checkout-order-toggle' ); ?>
+				</p>
+
+				<form method="post" action="options.php" class="lwcot-settings-form">
+					<?php settings_fields( 'lwcot_settings' ); ?>
+					<div class="lwcot-settings-main">
+						<?php $this->render_device_section( $options ); ?>
+						<?php $this->render_behavior_section( $options ); ?>
+						<?php $this->render_labels_section( $options ); ?>
+						<div class="lwcot-save-row">
+							<button type="reset" class="button lwcot-secondary-button"><?php echo esc_html__( 'Restore unsaved changes', 'lw-foldora-checkout-order-toggle' ); ?></button>
+							<?php submit_button( __( 'Save settings', 'lw-foldora-checkout-order-toggle' ), 'primary lwcot-save-button', 'submit', false ); ?>
+						</div>
+					</div>
+				</form>
+			</div>
 		</div>
 		<?php
+	}
+
+	private function render_device_section( $options ) {
+		?>
+		<details class="lwcot-accordion">
+			<summary>
+				<span class="lwcot-section-index" aria-hidden="true">✓</span>
+				<span class="lwcot-section-text">
+					<span class="lwcot-section-title"><?php echo esc_html__( 'Device visibility', 'lw-foldora-checkout-order-toggle' ); ?></span>
+					<span class="lwcot-section-summary"><?php echo esc_html__( 'Choose where checkout order detail controls appear.', 'lw-foldora-checkout-order-toggle' ); ?></span>
+				</span>
+				<span class="lwcot-section-status lwcot-status-ready"><?php echo esc_html__( 'Configured', 'lw-foldora-checkout-order-toggle' ); ?></span>
+			</summary>
+			<div class="lwcot-accordion-body">
+				<p class="lwcot-section-description"><?php echo esc_html__( 'Turn the order detail toggle on separately for mobile, tablet, and desktop checkout layouts. The default keeps mobile enabled and larger layouts untouched.', 'lw-foldora-checkout-order-toggle' ); ?></p>
+				<div class="lwcot-field-stack">
+					<?php
+					$this->render_toggle_control( 'enable_mobile', __( 'Mobile', 'lw-foldora-checkout-order-toggle' ), $this->get_field_description( 'enable_mobile' ), ! empty( $options['enable_mobile'] ) );
+					$this->render_toggle_control( 'enable_tablet', __( 'Tablet', 'lw-foldora-checkout-order-toggle' ), $this->get_field_description( 'enable_tablet' ), ! empty( $options['enable_tablet'] ) );
+					$this->render_toggle_control( 'enable_desktop', __( 'Desktop', 'lw-foldora-checkout-order-toggle' ), $this->get_field_description( 'enable_desktop' ), ! empty( $options['enable_desktop'] ) );
+					?>
+				</div>
+			</div>
+		</details>
+		<?php
+	}
+
+	private function render_behavior_section( $options ) {
+		?>
+		<details class="lwcot-accordion">
+			<summary>
+				<span class="lwcot-section-index" aria-hidden="true">✓</span>
+				<span class="lwcot-section-text">
+					<span class="lwcot-section-title"><?php echo esc_html__( 'Toggle behavior', 'lw-foldora-checkout-order-toggle' ); ?></span>
+					<span class="lwcot-section-summary"><?php echo esc_html__( 'Set the initial checkout detail state.', 'lw-foldora-checkout-order-toggle' ); ?></span>
+				</span>
+				<span class="lwcot-section-status lwcot-status-ready"><?php echo esc_html__( 'Configured', 'lw-foldora-checkout-order-toggle' ); ?></span>
+			</summary>
+			<div class="lwcot-accordion-body">
+				<p class="lwcot-section-description"><?php echo esc_html__( 'Collapsed keeps shoppers closer to shipping, payment, and place-order actions. Expanded shows product rows and subtotal immediately.', 'lw-foldora-checkout-order-toggle' ); ?></p>
+				<div class="lwcot-form-row">
+					<label for="lwcot_default_state"><?php echo esc_html__( 'Default state', 'lw-foldora-checkout-order-toggle' ); ?></label>
+					<select id="lwcot_default_state" name="<?php echo esc_attr( self::OPTION_NAME . '[default_state]' ); ?>">
+						<option value="collapsed" <?php selected( $options['default_state'], 'collapsed' ); ?>>
+							<?php echo esc_html__( 'Collapsed', 'lw-foldora-checkout-order-toggle' ); ?>
+						</option>
+						<option value="expanded" <?php selected( $options['default_state'], 'expanded' ); ?>>
+							<?php echo esc_html__( 'Expanded', 'lw-foldora-checkout-order-toggle' ); ?>
+						</option>
+					</select>
+				</div>
+			</div>
+		</details>
+		<?php
+	}
+
+	private function render_labels_section( $options ) {
+		?>
+		<details class="lwcot-accordion">
+			<summary>
+				<span class="lwcot-section-index" aria-hidden="true">✓</span>
+				<span class="lwcot-section-text">
+					<span class="lwcot-section-title"><?php echo esc_html__( 'Button labels', 'lw-foldora-checkout-order-toggle' ); ?></span>
+					<span class="lwcot-section-summary"><?php echo esc_html__( 'Edit the customer-facing checkout toggle text.', 'lw-foldora-checkout-order-toggle' ); ?></span>
+				</span>
+				<span class="lwcot-section-status lwcot-status-ready"><?php echo esc_html__( 'Configured', 'lw-foldora-checkout-order-toggle' ); ?></span>
+			</summary>
+			<div class="lwcot-accordion-body">
+				<p class="lwcot-section-description"><?php echo esc_html__( 'These labels appear only when the toggle is enabled for the shopper device. Keep them short so the checkout controls stay compact.', 'lw-foldora-checkout-order-toggle' ); ?></p>
+				<?php
+				$this->render_text_control( 'expand_text', __( 'Toggle label when collapsed', 'lw-foldora-checkout-order-toggle' ), $options['expand_text'] );
+				$this->render_text_control( 'collapse_text', __( 'Toggle label when expanded', 'lw-foldora-checkout-order-toggle' ), $options['collapse_text'] );
+				$this->render_text_control( 'cart_text', __( 'Back to cart label', 'lw-foldora-checkout-order-toggle' ), $options['cart_text'] );
+				?>
+			</div>
+		</details>
+		<?php
+	}
+
+	private function render_toggle_control( $key, $label, $description, $checked ) {
+		$field_id = 'lwcot_' . $key;
+		?>
+		<div class="lwcot-toggle-row">
+			<div>
+				<label class="lwcot-toggle-title" for="<?php echo esc_attr( $field_id ); ?>"><?php echo esc_html( $label ); ?></label>
+				<p><?php echo esc_html( $description ); ?></p>
+			</div>
+			<label class="lwcot-switch" aria-label="<?php echo esc_attr( $label ); ?>">
+				<input id="<?php echo esc_attr( $field_id ); ?>" type="checkbox" name="<?php echo esc_attr( self::OPTION_NAME . '[' . $key . ']' ); ?>" value="1" <?php checked( $checked, true ); ?>>
+				<span></span>
+			</label>
+		</div>
+		<?php
+	}
+
+	private function render_text_control( $key, $label, $value ) {
+		$field_id = 'lwcot_' . $key;
+		?>
+		<div class="lwcot-form-row">
+			<label for="<?php echo esc_attr( $field_id ); ?>"><?php echo esc_html( $label ); ?></label>
+			<input id="<?php echo esc_attr( $field_id ); ?>" type="text" name="<?php echo esc_attr( self::OPTION_NAME . '[' . $key . ']' ); ?>" value="<?php echo esc_attr( $value ); ?>" class="regular-text">
+		</div>
+		<?php
+	}
+
+	private function get_menu_icon() {
+		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M6 8h8M6 11h5M13.5 11.5l1.6 1.6 1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+		return 'data:image/svg+xml;base64,' . base64_encode( $svg );
 	}
 
 	public function render_section_description() {

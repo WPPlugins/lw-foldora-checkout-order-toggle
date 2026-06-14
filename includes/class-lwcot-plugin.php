@@ -136,7 +136,7 @@ final class LoveWoo_Checkout_Order_Toggle_Plugin {
 		if ( function_exists( 'get_current_screen' ) ) {
 			$screen = get_current_screen();
 
-			if ( $screen && 'settings_page_lw-foldora-checkout-order-toggle' === $screen->id ) {
+			if ( $screen && in_array( $screen->id, array( 'settings_page_lw-foldora-checkout-order-toggle', 'toplevel_page_lw-foldora-checkout-order-toggle' ), true ) ) {
 				return true;
 			}
 		}

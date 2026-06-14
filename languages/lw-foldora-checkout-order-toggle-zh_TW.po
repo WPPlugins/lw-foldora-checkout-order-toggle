@@ -22,3 +22,96 @@ msgstr "一個好用小工具，可一鍵收合結帳頁訂單明細，同時保
 
 msgid "You can choose whether the toggle appears on mobile, tablet, or desktop layouts. The plugin does not modify payment processing, shipping calculations, coupons, order creation, or WooCommerce templates."
 msgstr "可分別設定手機、平板、桌機是否顯示收合開關。外掛不修改付款流程、運費計算、折扣碼、訂單建立或 WooCommerce template。"
+
+msgid "Device visibility"
+msgstr "裝置顯示"
+
+msgid "Mobile"
+msgstr "手機"
+
+msgid "Tablet"
+msgstr "平板"
+
+msgid "Desktop"
+msgstr "桌機"
+
+msgid "Default state"
+msgstr "預設狀態"
+
+msgid "Toggle label when collapsed"
+msgstr "收合時按鈕文字"
+
+msgid "Toggle label when expanded"
+msgstr "展開時按鈕文字"
+
+msgid "Back to cart label"
+msgstr "回購物車文字"
+
+msgid "Plugin status"
+msgstr "外掛狀態"
+
+msgid "Active"
+msgstr "已啟用"
+
+msgid "HPOS compatible"
+msgstr "HPOS 相容"
+
+msgid "Restore unsaved changes"
+msgstr "還原未儲存變更"
+
+msgid "Save settings"
+msgstr "儲存設定"
+
+msgid "Choose where checkout order detail controls appear."
+msgstr "設定哪些裝置顯示結帳明細收合開關。"
+
+msgid "Configured"
+msgstr "已設定"
+
+msgid "Turn the order detail toggle on separately for mobile, tablet, and desktop checkout layouts. The default keeps mobile enabled and larger layouts untouched."
+msgstr "可分別設定手機、平板、桌機是否顯示訂單明細收合開關。預設只啟用手機，避免影響較大螢幕的原本版面。"
+
+msgid "Toggle behavior"
+msgstr "收合行為"
+
+msgid "Set the initial checkout detail state."
+msgstr "設定結帳明細初始顯示狀態。"
+
+msgid "Collapsed keeps shoppers closer to shipping, payment, and place-order actions. Expanded shows product rows and subtotal immediately."
+msgstr "預設收合可縮短版面，讓顧客更快看到運送、付款與下單區塊；預設展開則會立即顯示商品列與小計。"
+
+msgid "Collapsed"
+msgstr "收合"
+
+msgid "Expanded"
+msgstr "展開"
+
+msgid "Button labels"
+msgstr "按鈕文字"
+
+msgid "Edit the customer-facing checkout toggle text."
+msgstr "調整顧客在結帳頁看到的開關文字。"
+
+msgid "These labels appear only when the toggle is enabled for the shopper device. Keep them short so the checkout controls stay compact."
+msgstr "這些文字只會在該裝置啟用收合開關時顯示。建議保持精簡，讓結帳控制列更好閱讀。"
+
+msgid "Choose which device layouts should show the order detail toggle. This version is focused on WooCommerce Classic Checkout."
+msgstr "選擇哪些裝置版面要顯示訂單明細收合開關。本版本主要支援 WooCommerce Classic Checkout。"
+
+msgid "View order details"
+msgstr "看訂單明細"
+
+msgid "Hide order details"
+msgstr "收合訂單明細"
+
+msgid "Back to cart"
+msgstr "回購物車"
+
+msgid "Show the order detail toggle on mobile checkout layouts."
+msgstr "在手機版結帳頁顯示訂單明細收合開關。"
+
+msgid "Show the order detail toggle on tablet checkout layouts."
+msgstr "在平板版結帳頁顯示訂單明細收合開關。"
+
+msgid "Show the order detail toggle on desktop checkout layouts."
+msgstr "在桌機版結帳頁顯示訂單明細收合開關。"

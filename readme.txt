@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, order review, checkout optimization, mobile checkou
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,12 @@ Desktop is off, tablet is off, and mobile is on. This keeps larger checkout layo
 3. Mobile Classic Checkout payment area remains reachable after the order detail section.
 
 == Changelog ==
+
+= 1.0.2 =
+* Refreshes the admin settings page with the shared LoveWoo visual style, including a 2200 x 226 settings banner.
+* Adds compact accordion rows with aligned green check badges and a narrower settings column for easier scanning.
+* Removes the settings-page preview panel and Pro teaser from this free-plugin interface.
+* Does not modify WooCommerce checkout submission, payment processing, shipping calculations, coupon handling, order creation, order status, order meta, or templates.
 
 = 1.0.1 =
 * Adds bundled Traditional Chinese admin translations for the settings page title, menu label, and introductory settings-page copy.
