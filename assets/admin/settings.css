@@ -101,6 +101,12 @@
 	width: 100%;
 }
 
+.lwcot-admin-shell > .lwcot-settings-form,
+.lwcot-admin-shell .lwcot-settings-main,
+.lwcot-admin-shell .lwcot-accordion {
+	max-width: 1260px;
+}
+
 .lwcot-accordion summary {
 	align-items: center;
 	cursor: pointer;
