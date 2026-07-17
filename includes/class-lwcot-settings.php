@@ -12,6 +12,7 @@ final class LoveWoo_Checkout_Order_Toggle_Settings {
 	const LEGACY_OPTION     = 'lwcdt_options';
 	const LEGACY_OPTION_ALT = 'lovewoo_checkout_detail_toggle_options';
 	const ADMIN_STYLE       = 'lw-foldora-checkout-order-toggle-admin';
+	const ADMIN_SCRIPT      = 'lw-foldora-checkout-order-toggle-admin';
 
 	private $page_hook = '';
 
@@ -43,6 +44,14 @@ final class LoveWoo_Checkout_Order_Toggle_Settings {
 			LWCOT_URL . 'assets/admin/settings.css',
 			array(),
 			LWCOT_VERSION
+		);
+
+		wp_enqueue_script(
+			self::ADMIN_SCRIPT,
+			LWCOT_URL . 'assets/admin/settings.js',
+			array(),
+			LWCOT_VERSION,
+			true
 		);
 	}
 
@@ -100,22 +109,29 @@ final class LoveWoo_Checkout_Order_Toggle_Settings {
 				</div>
 
 				<div class="lwcot-admin-badges" aria-label="<?php echo esc_attr__( 'Plugin status', 'lw-foldora-checkout-order-toggle' ); ?>">
-					<span class="lwcot-badge lwcot-badge-green"><?php echo esc_html__( 'Active', 'lw-foldora-checkout-order-toggle' ); ?></span>
-					<span class="lwcot-badge lwcot-badge-purple"><?php echo esc_html__( 'HPOS compatible', 'lw-foldora-checkout-order-toggle' ); ?></span>
+					<span class="lwcot-badge lwcot-badge-green"><span aria-hidden="true">✓</span><?php echo esc_html__( 'Active', 'lw-foldora-checkout-order-toggle' ); ?></span>
+					<span class="lwcot-badge lwcot-badge-purple"><span aria-hidden="true">◇</span><?php echo esc_html__( 'HPOS compatible', 'lw-foldora-checkout-order-toggle' ); ?></span>
+					<span class="lwcot-badge lwcot-badge-neutral"><?php echo esc_html__( 'Classic Checkout', 'lw-foldora-checkout-order-toggle' ); ?></span>
 				</div>
 
 				<form method="post" action="options.php" class="lwcot-settings-form">
 					<?php settings_fields( 'lwcot_settings' ); ?>
-					<div class="lwcot-settings-main">
-						<?php $this->render_device_section( $options ); ?>
-						<?php $this->render_behavior_section( $options ); ?>
-						<?php $this->render_labels_section( $options ); ?>
-						<div class="lwcot-save-row">
-							<button type="reset" class="button lwcot-secondary-button"><?php echo esc_html__( 'Restore unsaved changes', 'lw-foldora-checkout-order-toggle' ); ?></button>
-							<?php submit_button( __( 'Save settings', 'lw-foldora-checkout-order-toggle' ), 'primary lwcot-save-button', 'submit', false ); ?>
-						</div>
+					<div class="lwcot-settings-workspace">
+						<main class="lwcot-settings-main">
+							<?php $this->render_device_section( $options ); ?>
+							<?php $this->render_behavior_section( $options ); ?>
+							<?php $this->render_labels_section( $options ); ?>
+							<div class="lwcot-save-row">
+								<button type="reset" class="button lwcot-secondary-button" data-lwcot-reset><?php echo esc_html__( 'Restore unsaved changes', 'lw-foldora-checkout-order-toggle' ); ?></button>
+								<?php submit_button( __( 'Save settings', 'lw-foldora-checkout-order-toggle' ), 'primary lwcot-save-button', 'submit', false ); ?>
+							</div>
+						</main>
+						<?php $this->render_live_preview( $options ); ?>
 					</div>
 				</form>
+
+				<?php $this->render_related_plugins(); ?>
+				<?php $this->render_footer(); ?>
 			</div>
 		</div>
 		<?php
@@ -195,6 +211,120 @@ final class LoveWoo_Checkout_Order_Toggle_Settings {
 				?>
 			</div>
 		</details>
+		<?php
+	}
+
+	private function render_live_preview( $options ) {
+		$is_expanded = 'expanded' === $options['default_state'];
+		?>
+		<aside class="lwcot-live-preview" aria-labelledby="lwcot-preview-title">
+			<div class="lwcot-preview-header">
+				<h2 id="lwcot-preview-title"><?php echo esc_html__( 'Live preview', 'lw-foldora-checkout-order-toggle' ); ?></h2>
+				<span class="lwcot-preview-sync"><span aria-hidden="true"></span><?php echo esc_html__( 'Synced with settings', 'lw-foldora-checkout-order-toggle' ); ?></span>
+			</div>
+			<p class="lwcot-preview-intro"><?php echo esc_html__( 'The preview below shows the actual plugin output and updates as settings change.', 'lw-foldora-checkout-order-toggle' ); ?></p>
+			<div
+				class="lwcot-preview-stage<?php echo $is_expanded ? ' is-expanded' : ''; ?>"
+				data-lwcot-preview
+				data-on-label="<?php echo esc_attr__( 'On', 'lw-foldora-checkout-order-toggle' ); ?>"
+				data-off-label="<?php echo esc_attr__( 'Off', 'lw-foldora-checkout-order-toggle' ); ?>"
+				data-collapsed-label="<?php echo esc_attr__( 'Collapsed', 'lw-foldora-checkout-order-toggle' ); ?>"
+				data-expanded-label="<?php echo esc_attr__( 'Expanded', 'lw-foldora-checkout-order-toggle' ); ?>"
+				data-default-expand="<?php echo esc_attr__( 'View order details', 'lw-foldora-checkout-order-toggle' ); ?>"
+				data-default-collapse="<?php echo esc_attr__( 'Hide order details', 'lw-foldora-checkout-order-toggle' ); ?>"
+				data-default-cart="<?php echo esc_attr__( 'Back to cart', 'lw-foldora-checkout-order-toggle' ); ?>"
+			>
+				<div class="lwcot-preview-devices" aria-label="<?php echo esc_attr__( 'Device visibility', 'lw-foldora-checkout-order-toggle' ); ?>">
+				<?php $this->render_preview_device( 'mobile', __( 'Mobile', 'lw-foldora-checkout-order-toggle' ), ! empty( $options['enable_mobile'] ) ); ?>
+				<?php $this->render_preview_device( 'tablet', __( 'Tablet', 'lw-foldora-checkout-order-toggle' ), ! empty( $options['enable_tablet'] ) ); ?>
+				<?php $this->render_preview_device( 'desktop', __( 'Desktop', 'lw-foldora-checkout-order-toggle' ), ! empty( $options['enable_desktop'] ) ); ?>
+			</div>
+
+				<div class="lwcot-preview-controls">
+					<span class="lwcot-preview-cart"><span aria-hidden="true">←</span><span data-lwcot-preview-cart-text><?php echo esc_html( $options['cart_text'] ); ?></span></span>
+					<button type="button" class="lwcot-preview-toggle" aria-expanded="<?php echo $is_expanded ? 'true' : 'false'; ?>" data-lwcot-preview-toggle>
+						<span data-lwcot-preview-toggle-text><?php echo esc_html( $is_expanded ? $options['collapse_text'] : $options['expand_text'] ); ?></span>
+						<span aria-hidden="true" data-lwcot-preview-arrow><?php echo $is_expanded ? '↑' : '↓'; ?></span>
+					</button>
+				</div>
+
+				<div class="lwcot-preview-order">
+					<div class="lwcot-preview-order-head">
+						<strong><?php echo esc_html__( 'Order details', 'lw-foldora-checkout-order-toggle' ); ?></strong>
+						<span data-lwcot-preview-state><?php echo esc_html( $is_expanded ? __( 'Expanded', 'lw-foldora-checkout-order-toggle' ) : __( 'Collapsed', 'lw-foldora-checkout-order-toggle' ) ); ?></span>
+					</div>
+					<div class="lwcot-preview-order-row lwcot-preview-detail-row" data-lwcot-preview-detail><span><?php echo esc_html__( 'Sample product', 'lw-foldora-checkout-order-toggle' ); ?></span><strong>NT$1,700</strong></div>
+					<div class="lwcot-preview-order-row lwcot-preview-detail-row" data-lwcot-preview-detail><span><?php echo esc_html__( 'Subtotal', 'lw-foldora-checkout-order-toggle' ); ?></span><strong>NT$1,700</strong></div>
+					<div class="lwcot-preview-order-row"><span><?php echo esc_html__( 'Shipping', 'lw-foldora-checkout-order-toggle' ); ?></span><strong>NT$80</strong></div>
+					<div class="lwcot-preview-order-row"><span><?php echo esc_html__( 'Discount', 'lw-foldora-checkout-order-toggle' ); ?></span><strong>-NT$100</strong></div>
+					<div class="lwcot-preview-order-row lwcot-preview-total"><span><?php echo esc_html__( 'Order total', 'lw-foldora-checkout-order-toggle' ); ?></span><strong>NT$1,680</strong></div>
+				</div>
+				<p class="lwcot-preview-safe-note"><?php echo esc_html__( 'Shipping, discounts, totals, payment methods, and place-order actions remain visible.', 'lw-foldora-checkout-order-toggle' ); ?></p>
+			</div>
+			<div class="lwcot-preview-proof">
+				<strong><?php echo esc_html__( 'The actual checkout collapse state', 'lw-foldora-checkout-order-toggle' ); ?></strong>
+				<p><?php echo esc_html__( 'Device visibility, the initial state, and button label changes are reflected in this order detail preview.', 'lw-foldora-checkout-order-toggle' ); ?></p>
+			</div>
+		</aside>
+		<?php
+	}
+
+	private function render_preview_device( $key, $label, $enabled ) {
+		?>
+		<span class="lwcot-preview-device<?php echo $enabled ? '' : ' is-off'; ?>" data-lwcot-preview-device="<?php echo esc_attr( $key ); ?>">
+			<strong><?php echo esc_html( $label ); ?></strong>
+			<span data-lwcot-preview-device-state><?php echo esc_html( $enabled ? __( 'On', 'lw-foldora-checkout-order-toggle' ) : __( 'Off', 'lw-foldora-checkout-order-toggle' ) ); ?></span>
+		</span>
+		<?php
+	}
+
+	private function render_related_plugins() {
+		$plugins = array(
+			array(
+				'name'        => 'Postcode Autofill',
+				'description' => __( 'Automatically complete checkout addresses.', 'lw-foldora-checkout-order-toggle' ),
+				'icon'        => 'related-postcode.gif',
+				'url'         => 'https://wordpress.org/plugins/lw-postcode-autofill/',
+			),
+			array(
+				'name'        => 'RunningCart Progress Bar',
+				'description' => __( 'Show free-shipping progress clearly.', 'lw-foldora-checkout-order-toggle' ),
+				'icon'        => 'related-runningcart.png',
+				'url'         => 'https://wordpress.org/plugins/lw-runningcart-progress-bar/',
+			),
+			array(
+				'name'        => __( 'Mobile Sticky Product Selector', 'lw-foldora-checkout-order-toggle' ),
+				'description' => __( 'Help shoppers select options and buy faster.', 'lw-foldora-checkout-order-toggle' ),
+				'icon'        => 'related-speedy.gif',
+				'url'         => 'https://wordpress.org/plugins/lw-mobile-sticky-product-selector/',
+			),
+		);
+		?>
+		<section class="lwcot-related-plugins" aria-labelledby="lwcot-related-title">
+			<div class="lwcot-related-header">
+				<h2 id="lwcot-related-title"><?php echo esc_html__( 'Related plugins', 'lw-foldora-checkout-order-toggle' ); ?></h2>
+				<p><?php echo esc_html__( 'Extend checkout, shipping, and conversion tools for your store.', 'lw-foldora-checkout-order-toggle' ); ?></p>
+			</div>
+			<div class="lwcot-related-grid">
+				<?php foreach ( $plugins as $plugin ) : ?>
+					<article class="lwcot-related-card">
+						<span class="lwcot-related-icon"><img src="<?php echo esc_url( LWCOT_URL . 'assets/admin/' . $plugin['icon'] ); ?>" alt=""></span>
+						<span class="lwcot-related-copy"><strong><?php echo esc_html( $plugin['name'] ); ?></strong><small><?php echo esc_html( $plugin['description'] ); ?></small></span>
+						<a href="<?php echo esc_url( $plugin['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'View plugin ↗', 'lw-foldora-checkout-order-toggle' ); ?></a>
+					</article>
+				<?php endforeach; ?>
+			</div>
+		</section>
+		<?php
+	}
+
+	private function render_footer() {
+		?>
+		<footer class="lwcot-settings-footer">
+			<span><strong><?php echo esc_html__( 'Need help? Support email:', 'lw-foldora-checkout-order-toggle' ); ?></strong> <a href="<?php echo esc_url( 'mailto:info@lovewoo.tw' ); ?>">info@lovewoo.tw</a></span>
+			<span><?php echo esc_html__( 'Foldora Checkout Order Toggle works with WooCommerce Classic Checkout.', 'lw-foldora-checkout-order-toggle' ); ?></span>
+			<span><?php echo esc_html__( 'Copyright © LoveWoo. All rights reserved.', 'lw-foldora-checkout-order-toggle' ); ?></span>
+		</footer>
 		<?php
 	}
 

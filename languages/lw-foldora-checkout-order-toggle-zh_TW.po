@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: LW Foldora Checkout Order Toggle for WooCommerce 1.0.6\n"
+"Project-Id-Version: LW Foldora Checkout Order Toggle for WooCommerce 1.0.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lw-foldora-checkout-order-toggle\n"
 "POT-Creation-Date: 2026-06-11 00:00+0800\n"
 "PO-Revision-Date: 2026-07-16 00:00+0800\n"
@@ -16,6 +16,15 @@ msgstr ""
 
 msgid "LW Foldora Checkout Order Toggle"
 msgstr "訂單明細小開關"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "LW Foldora Checkout Order Toggle for WooCommerce requires WooCommerce to be installed and active before checkout order detail toggles can be used."
+msgstr "LW Foldora Checkout Order Toggle for WooCommerce 需要先安裝並啟用 WooCommerce，才能使用結帳訂單明細收合功能。"
+
+msgid "LW Foldora Checkout Order Toggle for WooCommerce currently supports WooCommerce Classic Checkout. Checkout Block pages are detected and skipped."
+msgstr "LW Foldora Checkout Order Toggle for WooCommerce 目前支援 WooCommerce Classic Checkout。偵測到 Checkout Block 頁面時會略過，不套用收合功能。"
 
 msgid "Device visibility"
 msgstr "裝置顯示"
@@ -49,6 +58,81 @@ msgstr "已啟用"
 
 msgid "HPOS compatible"
 msgstr "HPOS 相容"
+
+msgid "Classic Checkout"
+msgstr "Classic Checkout"
+
+msgid "Live preview"
+msgstr "即時預覽"
+
+msgid "Synced with settings"
+msgstr "與設定同步"
+
+msgid "The preview below shows the actual plugin output and updates as settings change."
+msgstr "以下為外掛實際輸出；變更左側設定時同步更新。"
+
+msgid "On"
+msgstr "開啟"
+
+msgid "Off"
+msgstr "關閉"
+
+msgid "Order details"
+msgstr "訂單明細"
+
+msgid "Sample product"
+msgstr "商品"
+
+msgid "Subtotal"
+msgstr "小計"
+
+msgid "Shipping"
+msgstr "運送"
+
+msgid "Discount"
+msgstr "折扣"
+
+msgid "Order total"
+msgstr "總計"
+
+msgid "Shipping, discounts, totals, payment methods, and place-order actions remain visible."
+msgstr "運送方式、折扣、總計、付款方式與下單按鈕會保持可見。"
+
+msgid "The actual checkout collapse state"
+msgstr "結帳頁中的實際收合狀態"
+
+msgid "Device visibility, the initial state, and button label changes are reflected in this order detail preview."
+msgstr "裝置顯示、初始狀態與按鈕文字變更後，這個訂單明細預覽會同步更新。"
+
+msgid "Related plugins"
+msgstr "其他相關外掛"
+
+msgid "Extend checkout, shipping, and conversion tools for your store."
+msgstr "延伸商店的結帳、配送與轉換體驗。"
+
+msgid "Automatically complete checkout addresses."
+msgstr "自動帶入結帳地址。"
+
+msgid "Show free-shipping progress clearly."
+msgstr "清楚呈現免運進度。"
+
+msgid "Help shoppers select options and buy faster."
+msgstr "協助顧客快速選擇款式並完成購買。"
+
+msgid "Mobile Sticky Product Selector"
+msgstr "商品快選小幫手"
+
+msgid "View plugin ↗"
+msgstr "查看外掛 ↗"
+
+msgid "Need help? Support email:"
+msgstr "需要協助？ 客服信箱："
+
+msgid "Foldora Checkout Order Toggle works with WooCommerce Classic Checkout."
+msgstr "Foldora Checkout Order Toggle 適用於 WooCommerce Classic Checkout。"
+
+msgid "Copyright © LoveWoo. All rights reserved."
+msgstr "Copyright © LoveWoo. All rights reserved."
 
 msgid "Restore unsaved changes"
 msgstr "還原未儲存變更"

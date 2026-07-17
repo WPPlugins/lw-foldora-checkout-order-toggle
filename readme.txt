@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, order review, checkout optimization, mobile checkou
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,12 @@ Desktop is off, tablet is off, and mobile is on. This keeps larger checkout layo
 3. Mobile Classic Checkout payment area remains reachable after the order detail section.
 
 == Changelog ==
+
+= 1.0.7 =
+* Updates the settings page to the approved LoveWoo interface with a synchronized live preview, Classic Checkout status, related public plugins, and support footer.
+* Rebuilds the bundled Traditional Chinese translation catalog with correct UTF-8 encoding.
+* Keeps all existing settings and Classic Checkout behavior unchanged.
+* Does not modify WooCommerce checkout submission, payment processing, shipping calculations, coupon handling, order creation, order status, order meta, HPOS behavior, or templates.
 
 = 1.0.6 =
 * Refreshes the packaged admin settings interface for beta and WordPress.org distribution.
