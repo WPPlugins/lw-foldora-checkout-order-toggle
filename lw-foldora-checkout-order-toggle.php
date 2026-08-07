@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: LW Foldora Checkout Order Toggle for WooCommerce
- * Description: Adds device-based Classic Checkout order detail toggles while keeping totals, payment methods, and the place-order button visible.
- * Version: 1.0.7
+ * Description: Let shoppers expand or collapse Classic Checkout order details by device while payment information and the place-order button remain visible.
+ * Version: 1.0.8
  * Author: LoveWoo
  * Text Domain: lw-foldora-checkout-order-toggle
  * Domain Path: /languages
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LWCOT_VERSION', '1.0.7' );
+define( 'LWCOT_VERSION', '1.0.8' );
 define( 'LWCOT_FILE', __FILE__ );
 define( 'LWCOT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LWCOT_URL', plugin_dir_url( __FILE__ ) );

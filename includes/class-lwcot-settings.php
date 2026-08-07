@@ -281,13 +281,13 @@ final class LoveWoo_Checkout_Order_Toggle_Settings {
 	private function render_related_plugins() {
 		$plugins = array(
 			array(
-				'name'        => 'Postcode Autofill',
+				'name'        => __( 'Postcode Autofill', 'lw-foldora-checkout-order-toggle' ),
 				'description' => __( 'Automatically complete checkout addresses.', 'lw-foldora-checkout-order-toggle' ),
 				'icon'        => 'related-postcode.gif',
 				'url'         => 'https://wordpress.org/plugins/lw-postcode-autofill/',
 			),
 			array(
-				'name'        => 'RunningCart Progress Bar',
+				'name'        => __( 'RunningCart Progress Bar', 'lw-foldora-checkout-order-toggle' ),
 				'description' => __( 'Show free-shipping progress clearly.', 'lw-foldora-checkout-order-toggle' ),
 				'icon'        => 'related-runningcart.png',
 				'url'         => 'https://wordpress.org/plugins/lw-runningcart-progress-bar/',
@@ -321,8 +321,8 @@ final class LoveWoo_Checkout_Order_Toggle_Settings {
 	private function render_footer() {
 		?>
 		<footer class="lwcot-settings-footer">
-			<span><strong><?php echo esc_html__( 'Need help? Support email:', 'lw-foldora-checkout-order-toggle' ); ?></strong> <a href="<?php echo esc_url( 'mailto:info@lovewoo.tw' ); ?>">info@lovewoo.tw</a></span>
-			<span><?php echo esc_html__( 'Foldora Checkout Order Toggle works with WooCommerce Classic Checkout.', 'lw-foldora-checkout-order-toggle' ); ?></span>
+			<span><strong><?php echo esc_html__( 'Need help?', 'lw-foldora-checkout-order-toggle' ); ?></strong> <?php echo esc_html__( 'Support email:', 'lw-foldora-checkout-order-toggle' ); ?> <a href="<?php echo esc_url( 'mailto:info@lovewoo.tw' ); ?>">info@lovewoo.tw</a></span>
+			<span><?php echo esc_html__( 'LW Foldora Checkout Order Toggle for WooCommerce works with WooCommerce Classic Checkout.', 'lw-foldora-checkout-order-toggle' ); ?></span>
 			<span><?php echo esc_html__( 'Copyright © LoveWoo. All rights reserved.', 'lw-foldora-checkout-order-toggle' ); ?></span>
 		</footer>
 		<?php

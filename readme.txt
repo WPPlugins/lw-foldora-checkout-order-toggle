@@ -4,15 +4,17 @@ Tags: woocommerce, checkout, order review, checkout optimization, mobile checkou
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds device-based Classic Checkout order detail toggles while keeping totals, payment methods, and the place-order button visible.
+Let shoppers expand or collapse Classic Checkout order details by device while payment information and the place-order button remain visible.
 
 == Description ==
 
-LW Foldora Checkout Order Toggle for WooCommerce is a lightweight WooCommerce checkout helper that lets store owners collapse order detail rows by device type while keeping payment, shipping, totals, and the place-order button clear and usable.
+= A cleaner order summary helps customers complete checkout faster. =
+
+LW Foldora Checkout Order Toggle for WooCommerce lets shoppers expand or collapse Classic Checkout order details by device while keeping payment information and the place-order button visible.
 
 The plugin is designed for Classic Checkout. It adds a small order detail toggle control around the checkout order review table and can hide product detail rows, the order review table header, and the cart subtotal row while preserving shipping rows, coupon rows, fee rows, the order total, payment methods, terms, and the place-order button.
 
@@ -47,11 +49,16 @@ Desktop is off, tablet is off, and mobile is on. This keeps larger checkout layo
 
 == Screenshots ==
 
-1. Mobile Classic Checkout with order details collapsed and checkout actions still visible.
-2. Mobile Classic Checkout with order details expanded.
-3. Mobile Classic Checkout payment area remains reachable after the order detail section.
+1. Live mobile Classic Checkout demo: tap the control to expand and collapse product details while shipping, totals, payment, and the place-order action remain available.
 
 == Changelog ==
+
+= 1.0.8 =
+* Localizes the installed-plugin name, description, admin menu, settings interface, and related-plugin names according to the WordPress user language.
+* Keeps Traditional Chinese and English interfaces single-language instead of showing bilingual copy.
+* Uses one privacy-safe animated Classic Checkout demonstration for the actual expand-and-collapse behavior.
+* Keeps the approved LoveWoo settings layout, live preview, related-plugin area, and support footer consistent with RunningCart.
+* Preserves WooCommerce checkout submission, payment processing, shipping calculations, coupon handling, order creation, order status, order meta, HPOS behavior, and templates.
 
 = 1.0.7 =
 * Updates the settings page to the approved LoveWoo interface with a synchronized live preview, Classic Checkout status, related public plugins, and support footer.

@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: LW Foldora Checkout Order Toggle for WooCommerce 1.0.7\n"
+"Project-Id-Version: LW Foldora Checkout Order Toggle for WooCommerce 1.0.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lw-foldora-checkout-order-toggle\n"
 "POT-Creation-Date: 2026-06-11 00:00+0800\n"
-"PO-Revision-Date: 2026-07-16 00:00+0800\n"
+"PO-Revision-Date: 2026-08-07 10:00+0800\n"
 "Last-Translator: LoveWoo\n"
 "Language-Team: LoveWoo\n"
 "Language: zh_TW\n"
@@ -16,6 +16,12 @@ msgstr ""
 
 msgid "LW Foldora Checkout Order Toggle"
 msgstr "訂單明細小開關"
+
+msgid "LW Foldora Checkout Order Toggle for WooCommerce"
+msgstr "訂單明細小開關"
+
+msgid "Let shoppers expand or collapse Classic Checkout order details by device while payment information and the place-order button remain visible."
+msgstr "讓 WooCommerce Classic Checkout 的訂單明細可依裝置展開或收合，重要付款資訊與下單按鈕保持可見。"
 
 msgid "Settings"
 msgstr "設定"
@@ -54,7 +60,7 @@ msgid "Plugin status"
 msgstr "外掛狀態"
 
 msgid "Active"
-msgstr "已啟用"
+msgstr "啟用中"
 
 msgid "HPOS compatible"
 msgstr "HPOS 相容"
@@ -113,8 +119,14 @@ msgstr "延伸商店的結帳、配送與轉換體驗。"
 msgid "Automatically complete checkout addresses."
 msgstr "自動帶入結帳地址。"
 
+msgid "Postcode Autofill"
+msgstr "自動帶地址"
+
 msgid "Show free-shipping progress clearly."
 msgstr "清楚呈現免運進度。"
+
+msgid "RunningCart Progress Bar"
+msgstr "跑跑免運車"
 
 msgid "Help shoppers select options and buy faster."
 msgstr "協助顧客快速選擇款式並完成購買。"
@@ -125,11 +137,14 @@ msgstr "商品快選小幫手"
 msgid "View plugin ↗"
 msgstr "查看外掛 ↗"
 
-msgid "Need help? Support email:"
-msgstr "需要協助？ 客服信箱："
+msgid "Need help?"
+msgstr "需要協助？"
 
-msgid "Foldora Checkout Order Toggle works with WooCommerce Classic Checkout."
-msgstr "Foldora Checkout Order Toggle 適用於 WooCommerce Classic Checkout。"
+msgid "Support email:"
+msgstr "客服信箱："
+
+msgid "LW Foldora Checkout Order Toggle for WooCommerce works with WooCommerce Classic Checkout."
+msgstr "訂單明細小開關適用於 WooCommerce Classic Checkout。"
 
 msgid "Copyright © LoveWoo. All rights reserved."
 msgstr "Copyright © LoveWoo. All rights reserved."
