@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, order review, checkout optimization, mobile checkou
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ This plugin does not replace WooCommerce checkout templates and does not modify 
 
 1. Upload the plugin folder to `/wp-content/plugins/`.
 2. Activate `LW Foldora Checkout Order Toggle for WooCommerce`.
-3. Go to Settings > LW Foldora Checkout Order Toggle.
+3. Open LW Foldora Checkout Order Toggle from the WordPress admin menu.
 4. Choose the device layouts that should show checkout order detail toggle controls.
 
 == Frequently Asked Questions ==
@@ -50,8 +50,17 @@ Desktop is off, tablet is off, and mobile is on. This keeps larger checkout layo
 == Screenshots ==
 
 1. Live mobile Classic Checkout demo: tap the control to expand and collapse product details while shipping, totals, payment, and the place-order action remain available.
+2. Settings preview: choose where the toggle appears and how order details are displayed by default.
+3. Expanded and collapsed order details side by side, with shipping, the total, payment, and the place-order button visible in both states.
 
 == Changelog ==
+
+= 1.0.9 =
+* Groups device visibility, default state, and customer-facing labels into one compact order-detail toggle panel.
+* Updates the Traditional Chinese plugin description and settings interface.
+* Adds the LoveWoo plugin catalog with local artwork, edition filters, and accessible image previews.
+* Refreshes the plugin icon and adds two screenshots.
+* Keeps the Classic Checkout frontend toggle, payment, shipping, coupon, order, HPOS, and template behavior unchanged.
 
 = 1.0.8 =
 * Localizes the installed-plugin name, description, admin menu, settings interface, and related-plugin names according to the WordPress user language.

@@ -229,6 +229,34 @@
 	padding: 18px 0 0;
 }
 
+.lwcot-subsection {
+	padding-top: 20px;
+}
+
+.lwcot-subsection + .lwcot-subsection {
+	border-top: 1px solid #e5e7eb;
+	margin-top: 20px;
+}
+
+.lwcot-subsection-heading {
+	display: grid;
+	gap: 4px;
+}
+
+.lwcot-subsection-heading h3 {
+	color: #111827;
+	font-size: 16px;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.lwcot-subsection-heading p {
+	color: #6b7280;
+	font-size: 13.5px;
+	line-height: 1.55;
+	margin: 0;
+}
+
 .lwcot-field-stack {
 	display: grid;
 }
@@ -549,106 +577,6 @@
 	margin: 0;
 }
 
-.lwcot-related-plugins {
-	background: #ffffff;
-	border: 1px solid #e5e7eb;
-	border-radius: 10px;
-	margin-top: 18px;
-	padding: 16px 18px 17px;
-}
-
-.lwcot-related-header {
-	align-items: end;
-	display: flex;
-	gap: 16px;
-	justify-content: space-between;
-	margin-bottom: 12px;
-}
-
-.lwcot-related-header h2,
-.lwcot-related-header p {
-	margin: 0;
-}
-
-.lwcot-related-header h2 {
-	font-size: 18px;
-}
-
-.lwcot-related-header p {
-	color: #6b7280;
-	font-size: 13px;
-}
-
-.lwcot-related-grid {
-	display: grid;
-	gap: 12px;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.lwcot-related-card {
-	align-items: center;
-	background: #ffffff;
-	border: 1px solid #e5e7eb;
-	border-radius: 9px;
-	display: grid;
-	gap: 11px;
-	grid-template-columns: 42px minmax(0, 1fr) auto;
-	min-height: 82px;
-	min-width: 0;
-	padding: 13px 14px;
-}
-
-.lwcot-related-icon {
-	background: #eef1f4;
-	border: 1px solid #e1e5ea;
-	border-radius: 10px;
-	height: 42px;
-	overflow: hidden;
-	width: 42px;
-}
-
-.lwcot-related-icon img {
-	display: block;
-	height: 100%;
-	object-fit: cover;
-	width: 100%;
-}
-
-.lwcot-related-copy,
-.lwcot-related-copy strong,
-.lwcot-related-copy small {
-	display: block;
-	min-width: 0;
-}
-
-.lwcot-related-copy strong {
-	font-size: 14px;
-	margin-bottom: 3px;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.lwcot-related-copy small {
-	color: #6b7280;
-	font-size: 12.5px;
-	line-height: 1.35;
-}
-
-.lwcot-related-card a {
-	color: #6545df;
-	font-size: 12.5px;
-	font-weight: 700;
-	text-decoration: none;
-	white-space: nowrap;
-}
-
-.lwcot-related-card a:hover,
-.lwcot-related-card a:focus {
-	color: #4f35c9;
-	text-decoration: underline;
-}
-
 .lwcot-settings-footer {
 	color: #64748b;
 	display: block;
@@ -681,9 +609,6 @@
 		position: static;
 	}
 
-	.lwcot-related-grid {
-		grid-template-columns: minmax(0, 1fr);
-	}
 }
 
 @media (max-width: 782px) {
@@ -732,13 +657,6 @@
 		width: 100%;
 	}
 
-	.lwcot-related-header {
-		display: block;
-	}
-
-	.lwcot-related-header p {
-		margin-top: 4px;
-	}
 }
 
 @media (max-width: 520px) {
@@ -783,11 +701,4 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.lwcot-related-card {
-		grid-template-columns: 42px minmax(0, 1fr);
-	}
-
-	.lwcot-related-card a {
-		grid-column: 2;
-	}
 }

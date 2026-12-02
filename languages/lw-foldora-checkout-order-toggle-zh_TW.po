@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: LW Foldora Checkout Order Toggle for WooCommerce 1.0.8\n"
+"Project-Id-Version: LW Foldora Checkout Order Toggle for WooCommerce 1.0.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lw-foldora-checkout-order-toggle\n"
 "POT-Creation-Date: 2026-06-11 00:00+0800\n"
-"PO-Revision-Date: 2026-08-07 10:00+0800\n"
+"PO-Revision-Date: 2026-12-02 00:00+0800\n"
 "Last-Translator: LoveWoo\n"
 "Language-Team: LoveWoo\n"
 "Language: zh_TW\n"
@@ -21,16 +21,16 @@ msgid "LW Foldora Checkout Order Toggle for WooCommerce"
 msgstr "訂單明細小開關"
 
 msgid "Let shoppers expand or collapse Classic Checkout order details by device while payment information and the place-order button remain visible."
-msgstr "讓 WooCommerce Classic Checkout 的訂單明細可依裝置展開或收合，重要付款資訊與下單按鈕保持可見。"
+msgstr "結帳頁太長，顧客難找結帳鈕？讓傳統結帳頁的商品明細與小計輕鬆開合的工具，運送方式、總計、付款方式與下單按鈕仍會顯示。"
 
 msgid "Settings"
 msgstr "設定"
 
 msgid "LW Foldora Checkout Order Toggle for WooCommerce requires WooCommerce to be installed and active before checkout order detail toggles can be used."
-msgstr "LW Foldora Checkout Order Toggle for WooCommerce 需要先安裝並啟用 WooCommerce，才能使用結帳訂單明細收合功能。"
+msgstr "請先安裝並啟用 WooCommerce，即可使用訂單明細小開關。"
 
 msgid "LW Foldora Checkout Order Toggle for WooCommerce currently supports WooCommerce Classic Checkout. Checkout Block pages are detected and skipped."
-msgstr "LW Foldora Checkout Order Toggle for WooCommerce 目前支援 WooCommerce Classic Checkout。偵測到 Checkout Block 頁面時會略過，不套用收合功能。"
+msgstr "訂單明細小開關適用於 WooCommerce 傳統結帳。若結帳頁使用結帳區塊，將略過收合功能。"
 
 msgid "Device visibility"
 msgstr "裝置顯示"
@@ -48,13 +48,13 @@ msgid "Default state"
 msgstr "預設狀態"
 
 msgid "Toggle label when collapsed"
-msgstr "收合時按鈕文字"
+msgstr "展開明細的按鈕文字"
 
 msgid "Toggle label when expanded"
-msgstr "展開時按鈕文字"
+msgstr "收合明細的按鈕文字"
 
 msgid "Back to cart label"
-msgstr "回購物車文字"
+msgstr "返回購物車的按鈕文字"
 
 msgid "Plugin status"
 msgstr "外掛狀態"
@@ -66,7 +66,7 @@ msgid "HPOS compatible"
 msgstr "HPOS 相容"
 
 msgid "Classic Checkout"
-msgstr "Classic Checkout"
+msgstr "傳統結帳"
 
 msgid "Live preview"
 msgstr "即時預覽"
@@ -75,7 +75,7 @@ msgid "Synced with settings"
 msgstr "與設定同步"
 
 msgid "The preview below shows the actual plugin output and updates as settings change."
-msgstr "以下為外掛實際輸出；變更左側設定時同步更新。"
+msgstr "此處使用範例訂單，會隨設定同步更新。"
 
 msgid "On"
 msgstr "開啟"
@@ -144,10 +144,10 @@ msgid "Support email:"
 msgstr "客服信箱："
 
 msgid "LW Foldora Checkout Order Toggle for WooCommerce works with WooCommerce Classic Checkout."
-msgstr "訂單明細小開關適用於 WooCommerce Classic Checkout。"
+msgstr "訂單明細小開關適用於 WooCommerce 傳統結帳。"
 
 msgid "Copyright © LoveWoo. All rights reserved."
-msgstr "Copyright © LoveWoo. All rights reserved."
+msgstr "© LoveWoo。保留所有權利。"
 
 msgid "Restore unsaved changes"
 msgstr "還原未儲存變更"
@@ -189,7 +189,7 @@ msgid "These labels appear only when the toggle is enabled for the shopper devic
 msgstr "這些文字只會在該裝置啟用收合開關時顯示。建議保持精簡，讓結帳控制列更好閱讀。"
 
 msgid "Choose which device layouts should show the order detail toggle. This version is focused on WooCommerce Classic Checkout."
-msgstr "選擇哪些裝置版面要顯示訂單明細收合開關。本版本主要支援 WooCommerce Classic Checkout。"
+msgstr "選擇要顯示明細開關的裝置。適用於 WooCommerce 傳統結帳。"
 
 msgid "View order details"
 msgstr "看訂單明細"
@@ -208,3 +208,69 @@ msgstr "在平板版結帳頁顯示訂單明細收合開關。"
 
 msgid "Show the order detail toggle on desktop checkout layouts."
 msgstr "在桌機版結帳頁顯示訂單明細收合開關。"
+
+msgid "Order detail toggle"
+msgstr "訂單明細開關"
+
+msgid "Configure devices, the initial state, and customer-facing labels."
+msgstr "設定裝置、初始狀態與顧客看到的文字。"
+
+msgid "Choose where the control appears, how it opens, and the labels shoppers see. This group changes presentation only."
+msgstr "選擇要顯示開關的裝置、明細初始狀態，以及顧客看到的按鈕文字。"
+
+msgid "Enable the control separately for mobile, tablet, and desktop layouts."
+msgstr "可分別設定手機、平板與桌機是否顯示開關。"
+
+msgid "Collapsed shortens the order review; expanded shows product rows and subtotal immediately."
+msgstr "收合可縮短訂單區塊；展開則立即顯示商品列與小計。"
+
+msgid "Initial display"
+msgstr "初始顯示"
+
+msgid "Keep the customer-facing labels short so the checkout controls stay compact."
+msgstr "建議保持按鈕文字精簡，讓結帳控制列更好閱讀。"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Free"
+msgstr "免費版"
+
+msgid "Free with Pro upgrade"
+msgstr "免費・可升級 Pro"
+
+msgid "Pro"
+msgstr "Pro 版"
+
+msgid "LoveWoo website"
+msgstr "LoveWoo 官網"
+
+msgid "Foldora Checkout Order Toggle"
+msgstr "訂單明細小開關"
+
+msgid "Upsell Combo"
+msgstr "加購小幫手"
+
+msgid "A/B Testing"
+msgstr "A/B 測試"
+
+msgid "CVS Pickup"
+msgstr "台灣超商小幫手"
+
+msgid "Fast Login"
+msgstr "登入小幫手"
+
+msgid "Sales Popup"
+msgstr "銷售排行通知"
+
+msgid "LoveWoo plugin catalog"
+msgstr "LoveWoo 外掛一覽"
+
+msgid "Click to enlarge"
+msgstr "點擊看大圖"
+
+msgid "Filter by edition"
+msgstr "依版本篩選"
+
+msgid "Close image"
+msgstr "關閉大圖"
